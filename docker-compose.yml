@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    container_name: bmf-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: flight_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: book_my_flight
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flight_app -d book_my_flight"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+    name: bmf-pgdata
