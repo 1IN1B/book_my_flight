@@ -1,7 +1,7 @@
 [project]
 name = "book-my-flight"
 version = "0.1.0"
-description = "Add your description here"
+description = "Flight booking API built with FastAPI, SQLAlchemy, and PostgreSQL"
 readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
@@ -20,3 +20,15 @@ book-my-flight = "book_my_flight:main"
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]

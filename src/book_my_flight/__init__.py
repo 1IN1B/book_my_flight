@@ -1,2 +1,4 @@
 def main() -> None:
-    print("Hello from book-my-flight!")
+    import uvicorn
+
+    uvicorn.run("book_my_flight.main:app", host="127.0.0.1", port=8000)
